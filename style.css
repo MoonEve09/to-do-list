@@ -1,0 +1,476 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-image: url("img/bg_img.jpg");
+        backdrop-filter: blur(10px); /* FLou derrière l'élément */
+          -webkit-backdrop-filter: blur(7px);     
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            padding: 30px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar avec image seulement */
+        .sidebar {
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .sidebar-image {
+            width: 100%;
+            margin-top: 10px;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Header avec compteurs */
+        .dashboard-header {
+            background-image: url("img/img4.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 20px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.388);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #eaeaea;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #fbf9f9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input Section */
+        .input-section {
+background-image: url("img/img5.jpg");   
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 20px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            position: relative;
+            overflow: visible;
+            min-height: 100px;
+        }
+
+        #taskForm {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        #task {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #fafafa;
+            color: #333;
+            transition: all 0.3s;
+            resize: none;
+            max-height: 100px;
+            overflow-y: auto;
+            word-wrap: break-word;
+        }
+
+        #task:focus {
+            outline: none;
+            border-color: #666;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+        }
+
+        #task::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+
+        #taskForm button[type="submit"] {
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #taskForm button[type="submit"]:hover {
+            background: #000;
+            transform: translateY(-1px);
+        }
+
+        /* Task List */
+        .tasks-section {
+background-image: url("img/img6.jpg");    
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;            border-radius: 20px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 20px rgba(220, 193, 193, 0.05);
+            border: 1px solid #eaeaea;
+            flex: 1;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #fefefe;
+        }
+
+        .btn-delete-all {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-delete-all:hover {
+            color: #ff4444;
+            border-color: #ff4444;
+        }
+
+        #taskList {
+            list-style: none;
+        }
+
+        /* Task Item */
+        .task-item {
+background: #ffffff5a;
+        border: 1px solid #eaeaea;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .task-item:hover {
+            border-color: #d0d0d0;
+            transform: translateX(5px);
+        }
+
+        .task-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            appearance: none;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .task-item input[type="checkbox"]:checked {
+            background: #333;
+            border-color: #333;
+        }
+
+        .task-item input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .task-content {
+            flex: 1;
+            font-size: 16px;
+            color: #fffbfb;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            min-width: 0;
+        }
+
+        .task-item.completed .task-content {
+            text-decoration: line-through;
+            color: #ebe0e0;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .btn-edit {
+            color: #666;
+        }
+
+        .btn-edit:hover {
+            color: #c8c2c2;
+            border-color: #333;
+        }
+
+        .btn-delete {
+            color: #ff4444;
+            border-color: #ffcccc;
+        }
+
+        .btn-delete:hover {
+            background: #ff4444;
+            color: white;
+        }
+
+        /* État vide */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #f6f1f1;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.7;
+            color: #fefffe;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        /* Mode édition */
+        .edit-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            background: white;
+            color: #dec1c1;
+            min-width: 0;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            resize: vertical;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .btn-save, .btn-cancel {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .btn-save {
+            background: #333;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #000;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        /* Image upload styling */
+        .image-upload {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .image-upload-btn {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #888;
+        }
+
+        .image-upload-btn:hover {
+            border-color: #666;
+            color: #333;
+        }
+
+        .image-upload-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .sidebar {
+                height: auto;
+                min-height: 200px;
+            }
+            
+            .dashboard-header {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #taskForm {
+                flex-direction: column;
+            }
+            
+            #taskForm button[type="submit"] {
+                width: 100%;
+            }
+            
+            .task-item {
+                flex-wrap: wrap;
+            }
+            
+            .task-actions {
+                width: 100%;
+                justify-content: flex-end;
+                margin-top: 10px;
+            }
+            
+            .sidebar {
+                min-height: 150px;
+            }
+        }
+
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }

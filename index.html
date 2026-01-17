@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>domi's space | Task Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar avec image seulement -->
+        <aside class="sidebar">
+            <!-- Placeholder d'image ou image upload -->
+            
+            
+            <!-- L'image réelle (cachée par défaut) -->
+                        <img src="img/img1.jpg" alt="Sidebar Image" class="sidebar-image" id="sidebarImage" style="display: block;">
+                       <img src="img/img2.jpg" alt="Sidebar Image" class="sidebar-image" id="sidebarImage" style="display: block;">
+
+                        <img src="img/img3.jpg" alt="Sidebar Image" class="sidebar-image" id="sidebarImage" style="display: block;">
+
+            <!-- Bouton pour uploader une image -->
+            
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header avec compteurs -->
+            <header class="dashboard-header">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalCounter">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="doneCounter">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="todoCounter">0</div>
+                        <div class="stat-label">To Do</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <form id="taskForm">
+                    <textarea 
+                        id="task" 
+                        placeholder="Add a new task..." 
+                        rows="1"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button type="submit">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tasks Section -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2>Today's Tasks</h2>
+                    <button class="btn-delete-all" onclick="deleteAllTasks()">
+                        <i class="fas fa-trash"></i> Delete All
+                    </button>
+                </div>
+                
+                <ul id="taskList">
+                    <li class="empty-state" id="emptyState">
+                        <i class="fas fa-tasks"></i>
+                        <p>No tasks yet. Add your first task above.</p>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
